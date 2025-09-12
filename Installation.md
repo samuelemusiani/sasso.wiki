@@ -12,7 +12,11 @@ To install sasso a number of steps must be performed.
 
 5. Sasso has a fronted, we suggest to use a reverse proxy to handle SSL/TSL certificates.
 
-# Server
+## Service communication
+
+In order to make the server communicate with the router and vpn services, we advice to create a separate VNet in the VXLAN zone to keep traffic separated.
+
+## Server
 
 1. Deploy a new VM for the Sasso `server`. 1G or RAM, 8GB of disk and 2 cores should be enough (if the compilation is done outside the VM).
 2. The VM must be able to reach the Proxmox APIs in some way. Sasso server will check if it's able to reach proxmox, the gateway and the VPN, so look at the logs.
@@ -29,11 +33,10 @@ grant all on schema public to sasso;
 4. Copy the `server` binary and the config file.
 5. Start the server
 
-# Router
+## Router
 
 1. Deploy a VM for the VPN.
-
 2. Install postgresql and configure a database.
 3. Install shorewall
 
-# VPN
+## VPN
