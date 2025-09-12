@@ -65,7 +65,7 @@ ACCEPT out fw tcp ssh
 ```
 ```bash
 # /etc/shorewall/snat
-MASQUERADE 10.250.0.0/16 eth0 # Should mach the usable_subnet in config.toml
+MASQUERADE 10.250.0.0/16 eth0 # Should match the usable_subnet in config.toml
 ```
 
 ## VPN
