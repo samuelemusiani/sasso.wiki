@@ -35,8 +35,37 @@ grant all on schema public to sasso;
 
 ## Router
 
-1. Deploy a VM for the VPN.
+1. Deploy a VM for the router.
 2. Install postgresql and configure a database.
+4. Check that the server's VM and router's VM can communicate in a private network. 
 3. Install shorewall
+4. Configure shorewall:
+```bash
+# /etc/shorewall/zones
+fw firewall
+out ip
+server ip
+```
+```bash
+# /etc/shorewall/interfaces
+out eth0
+server eth1
+```
+```bash
+# /etc/shorewall/policy
+fw all ACCEPT
+out all DROP
+server fw ACCEPT
+server all DROP
+```
+```bash
+# /etc/shorewall/rules
+Ping(ACCEPT) out fw
+ACCEPT out fw tcp ssh
+```
+```bash
+# /etc/shorewall/snat
+MASQUERADE 10.250.0.0/16 eth0 # Should mach the usable_subnet in config.toml
+```
 
 ## VPN
