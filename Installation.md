@@ -85,4 +85,30 @@ ListenPort = 51820 # Standard port
 PrivateKey = <private key>
 ```
 6. Bring the interface up with `wg-quick up sasso` and copy the public key printed with the `wg` command in the sasso config file.
-7. Install Shorewall
+7. Install Shorewall and configure it:
+```bash
+# /etc/shorewall/zones
+fw firewall
+out ip
+internal ip
+vpn ip
+```
+```bash
+# /etc/shorewall/interfaces
+out eth0
+internal eth1
+vpn sasso
+```
+```bash
+# /etc/shorewall/policy
+fw all ACCEPT
+internal all DROP
+out all DROP
+vpn all DROP
+```
+```bash
+# /etc/shorewall/rules
+Ping(ACCEPT) all fw
+ACCEPT out fw tcp ssh
+ACCEPT out fw udp 51820
+```
