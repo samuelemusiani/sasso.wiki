@@ -111,6 +111,7 @@ PrivateKey = <private key>
 # /etc/shorewall/zones
 fw firewall
 out ip
+vms ip
 internal ip
 vpn ip
 ```
@@ -121,11 +122,16 @@ internal eth1
 vpn sasso
 ```
 ```bash
+# /etc/shorewall/hosts
+vms eth1:10.250.0.0/16
+```
+```bash
 # /etc/shorewall/policy
 fw all ACCEPT
 internal all DROP
 out all DROP
 vpn all DROP
+vms all DROP
 ```
 ```bash
 # /etc/shorewall/rules
