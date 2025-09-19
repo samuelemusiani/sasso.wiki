@@ -69,3 +69,20 @@ MASQUERADE 10.250.0.0/16 eth0 # Should match the usable_subnet in config.toml
 ```
 
 ## VPN
+
+1. Deploy a VM for the VPN
+2. Check that the VPN's VM, server's VM and router's VM can all communicate in a private network.
+3. Install postgresql and configure a database (same as the server)
+4. Install Wireguard. Generate a private key with:
+```bash
+wg genkey
+```
+5. Create a Wireguard config file for the sasso interface in `/etc/wireguard/sasso.conf`:
+```
+[Interface]
+Address = 10.253.0.254/24 # This is your choice
+ListenPort = 51820 # Standard port
+PrivateKey = <private key>
+```
+6. Bring the interface up with `wg-quick up sasso` and copy the public key printed with the `wg` command in the sasso config file.
+7. Install Shorewall
