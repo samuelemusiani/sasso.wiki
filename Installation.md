@@ -42,21 +42,31 @@ grant all on schema public to sasso;
 4. Configure shorewall:
 ```bash
 # /etc/shorewall/zones
-fw firewall
-out ip
-server ip
+fw	firewall
+out	ip
+vpn	ip
+internal	ip
 ```
 ```bash
 # /etc/shorewall/interfaces
 out eth0
-server eth1
+internal eth1
+```
+```bash
+# /etc/shorewall/hosts
+vpn	ens19:10.253.0.0/24
 ```
 ```bash
 # /etc/shorewall/policy
 fw all ACCEPT
 out all DROP
-server fw ACCEPT
-server all DROP
+
+vpn	out,fw	DROP
+vpn	all	ACCEPT
+all	vpn	ACCEPT
+
+internal fw ACCEPT
+internal all DROP
 ```
 ```bash
 # /etc/shorewall/rules
@@ -67,11 +77,22 @@ ACCEPT out fw tcp ssh
 # /etc/shorewall/snat
 MASQUERADE 10.250.0.0/16 eth0 # Should match the usable_subnet in config.toml
 ```
+```
+# /etc/shorewall/shorewall.conf
+...
+IP_FORWARDING=Yes
+...
+```
 
 ## VPN
 
 1. Deploy a VM for the VPN
 2. Check that the VPN's VM, server's VM and router's VM can all communicate in a private network.
+3. Make sure the vpn interface can communicate with the VMs. The communication should cross the router, so add a static route on the vpn:
+```
+ip r a 10.250.0.0/16 via 172.31.255.2 dev eth1
+```
+
 3. Install postgresql and configure a database (same as the server)
 4. Install Wireguard. Generate a private key with:
 ```bash
@@ -111,4 +132,10 @@ vpn all DROP
 Ping(ACCEPT) all fw
 ACCEPT out fw tcp ssh
 ACCEPT out fw udp 51820
+```
+```
+# /etc/shorewall/shorewall.conf
+...
+IP_FORWARDING=Yes
+...
 ```
