@@ -37,7 +37,8 @@ grant all on schema public to sasso;
 
 1. Deploy a VM for the router.
 2. Install postgresql and configure a database.
-4. Check that the server's VM and router's VM can communicate in a private network. 
+4. Check that the server's VM and router's VM can communicate in a private network. Add a route for the VPN:
+`ip r add 10.253.0.0/24 via 172.31.255.3 dev eth1`
 3. Install shorewall
 4. Configure shorewall:
 ```bash
