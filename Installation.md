@@ -41,17 +41,21 @@ grant all on schema public to sasso;
 `ip r add 10.253.0.0/24 via 172.31.255.3 dev eth1`
 3. Install shorewall
 4. Configure shorewall:
+Shorewall becomes really slow when dealing with a lot of interfaces. Sasso was designed to avoid change the firewall if the right set of rules are provided. In particular, the main server will create all the nets with the name `sas*`, this means that we can use wildcards on shorewall:
 ```bash
 # /etc/shorewall/zones
 fw	firewall
 out	ip
 vpn	ip
 internal	ip
+sasso	ip
 ```
 ```bash
 # /etc/shorewall/interfaces
-out eth0
-internal eth1
+?FORMAT 2
+out	eth0
+internal	eth1
+sasso	sas+ routeback
 ```
 ```bash
 # /etc/shorewall/hosts
@@ -68,6 +72,9 @@ all	vpn	ACCEPT
 
 internal fw ACCEPT
 internal all DROP
+
+sasso	out	ACCEPT	
+sasso	all+	DROP	
 ```
 ```bash
 # /etc/shorewall/rules
