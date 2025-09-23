@@ -38,7 +38,7 @@ grant all on schema public to sasso;
 1. Deploy a VM for the router.
 2. Install postgresql and configure a database.
 4. Check that the server's VM and router's VM can communicate in a private network. Add a route for the VPN:
-`ip r add 10.253.0.0/24 via 172.31.255.3 dev eth1`
+`ip r add 10.253.0.0/24 via 172.31.255.3 dev eth1` or use the `routes` shorewall file in the following example.
 3. Install shorewall
 4. Configure shorewall:
 Shorewall becomes really slow when dealing with a lot of interfaces. Sasso was designed to avoid change the firewall if the right set of rules are provided. In particular, the main server will create all the nets with the name `sas*`, this means that we can use wildcards on shorewall:
@@ -93,6 +93,10 @@ MASQUERADE 10.250.0.0/16 eth0 # Should match the usable_subnet in config.toml
 ...
 IP_FORWARDING=Yes
 ...
+```
+```
+# /etc/shorewall/routes
+main 10.253.0.0/24 172.31.255.3
 ```
 5. Chose a gateway implementation:
 * Linux: Recommended implementation where the VXLAN interfaces are created inside the host (or the VM). You must add the VM/Host IP to the Peers in the Proxmox VXLAN Zone.
