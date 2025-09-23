@@ -88,13 +88,13 @@ ACCEPT out fw tcp ssh
 # /etc/shorewall/snat
 MASQUERADE 10.250.0.0/16 eth0 # Should match the usable_subnet in config.toml
 ```
-```
+```bash
 # /etc/shorewall/shorewall.conf
 ...
 IP_FORWARDING=Yes
 ...
 ```
-```
+```bash
 # /etc/shorewall/routes
 main 10.253.0.0/24 172.31.255.3
 ```
@@ -157,9 +157,13 @@ Ping(ACCEPT) all fw
 ACCEPT out fw tcp ssh
 ACCEPT out fw udp 51820
 ```
-```
+```bash
 # /etc/shorewall/shorewall.conf
 ...
 IP_FORWARDING=Yes
 ...
+```
+```bash
+# /etc/shorewall/routes
+main 10.250.0.0/24 172.31.255.2
 ```
