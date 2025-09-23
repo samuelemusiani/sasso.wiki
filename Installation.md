@@ -80,6 +80,9 @@ sasso	all+	DROP
 # /etc/shorewall/rules
 Ping(ACCEPT) out fw
 ACCEPT out fw tcp ssh
+
+# The following only if using the Linux gateway implementation
+# ACCEPT out:<pve1>,<pve2>,... fw udp 4789
 ```
 ```bash
 # /etc/shorewall/snat
@@ -91,6 +94,9 @@ MASQUERADE 10.250.0.0/16 eth0 # Should match the usable_subnet in config.toml
 IP_FORWARDING=Yes
 ...
 ```
+5. Chose a gateway implementation:
+* Linux: Recommended implementation where the VXLAN interfaces are created inside the host (or the VM). You must add the VM/Host IP to the Peers in the Proxmox VXLAN Zone.
+* Proxmox: Old implementation where the interfaces are added on the VM with Proxmox. Limited to 32 by Proxmox itself.
 
 ## VPN
 
