@@ -31,7 +31,27 @@ grant all on schema public to sasso;
 ```
 
 4. Copy the `server` binary and the config file.
-5. Start the server
+5. Start the server with systemd:
+```
+[Unit]
+Description=Sasso Server
+Documentation=https://github.com/samuelemusiani/sasso
+
+After=network.target
+
+[Service]
+User=sasso
+Group=sasso
+Environment=GOTRACEBACK=crash
+Environment=LOG_LEVEL=INFO
+ExecStart=/opt/sasso/server /opt/sasso/config.toml
+WorkingDirectory=/opt/sasso
+ReadWriteDirectories=/opt/sasso
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
 
 ## Router
 
@@ -98,9 +118,28 @@ IP_FORWARDING=Yes
 # /etc/shorewall/routes
 main 10.253.0.0/24 172.31.255.3
 ```
-5. Chose a gateway implementation:
+6. Chose a gateway implementation:
 * Linux: Recommended implementation where the VXLAN interfaces are created inside the host (or the VM). You must add the VM/Host IP to the Peers in the Proxmox VXLAN Zone.
 * Proxmox: Old implementation where the interfaces are added on the VM with Proxmox. Limited to 32 by Proxmox itself.
+7. Use systemd to start the service. You can set the log level. To user shorewall the executable must be run as root.
+```
+[Unit]
+Description=Sasso Router
+Documentation=https://github.com/samuelemusiani/sasso
+
+After=network.target
+
+[Service]
+Environment=GOTRACEBACK=crash
+Environment=LOG_LEVEL=INFO
+ExecStart=/opt/sasso/router /opt/sasso/config.toml
+WorkingDirectory=/opt/sasso
+ReadWriteDirectories=/opt/sasso
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+``` 
 
 ## VPN
 
