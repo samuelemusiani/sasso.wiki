@@ -1,3 +1,5 @@
 Welcome to the sasso wiki!
 
-Please refer to [Installation](Installation) to get started with Sasso.
+Refer to [Infrastructure](Infrastructure) to get an overview of the how Sasso is deployed.
+
+Refer to [Installation](Installation) to install Sasso.
