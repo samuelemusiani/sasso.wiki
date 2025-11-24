@@ -43,7 +43,7 @@ After=network.target
 User=sasso
 Group=sasso
 Environment=GOTRACEBACK=crash
-Environment=LOG_LEVEL=INFO
+Environment=LOG_LEVEL=DEBUG
 ExecStart=/opt/sasso/server /opt/sasso/config.toml
 WorkingDirectory=/opt/sasso
 ReadWriteDirectories=/opt/sasso
