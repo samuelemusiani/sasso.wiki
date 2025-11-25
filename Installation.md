@@ -10,7 +10,9 @@ To install sasso a number of steps must be performed.
 >[!IMPORTANT]
 >If the Proxmox firewall is enable the VXLAN traffic must be enable in all the nodes. To do this create a new `IPSet` under `Cluster->Firewall-IPSet` and add all the IPs of the PVEs in the cluster. Then add new firewall rule in `Datacenter->Firewall` from the IPSet to the IPSet where the action is ACCEPT, the protocol UDP and the destination port is 4789.
 
-5. Sasso has a fronted, we suggest to use a reverse proxy to handle SSL/TSL certificates.
+5. You must have a template VM to clone in order for sasso to create VMs. This template **must not have any network interface**. It's also possible to add a TAG so it becomes easier to distinguish sasso VMs from the others.
+
+6. Sasso has a fronted, we suggest to use a reverse proxy to handle SSL/TSL certificates.
 
 ## Service communication
 
