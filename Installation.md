@@ -40,6 +40,7 @@ Description=Sasso Server
 Documentation=https://github.com/samuelemusiani/sasso
 
 After=network.target
+After=postgresql.service
 
 [Service]
 User=sasso
@@ -130,6 +131,7 @@ Description=Sasso Router
 Documentation=https://github.com/samuelemusiani/sasso
 
 After=network.target
+After=postgresql.service
 
 [Service]
 Environment=GOTRACEBACK=crash
@@ -206,5 +208,5 @@ IP_FORWARDING=Yes
 ```
 ```bash
 # /etc/shorewall/routes
-main 10.250.0.0/24 172.31.255.2
+main 10.250.0.0/16 172.31.255.2
 ```
