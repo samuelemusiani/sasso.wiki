@@ -15,6 +15,6 @@ If you are an admin and want install or manage sasso refer to the [admins](#for-
 
 2. Refer to [Installation](Installation) to install Sasso.
 
-3. Refer to [Monitoring](Monitoring) to learn how to monitor Sasso with Prometheus, Granafa and Loki! (TODO)
+3. Refer to [Monitoring](Monitoring) to learn how to monitor Sasso with Prometheus and Granafa! (TODO)
 
 3. Refer to [Administration](Administration) to learn how administrate a Sasso instance. (TODO)
