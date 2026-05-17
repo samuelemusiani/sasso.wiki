@@ -82,7 +82,7 @@ sasso	sas+ routeback
 ```
 ```bash
 # /etc/shorewall/hosts
-vpn	ens19:10.253.0.0/24
+vpn	eth1:10.253.0.0/24
 ```
 ```bash
 # /etc/shorewall/policy
