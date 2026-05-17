@@ -103,6 +103,7 @@ sasso	all+	DROP
 # /etc/shorewall/rules
 Ping(ACCEPT) out fw
 ACCEPT out fw tcp ssh
+ACCEPT	out:1.1.1.1,2.2.2.2,3.3.3.3	fw	udp	4789		
 
 # The following only if using the Linux gateway implementation
 # ACCEPT out:<pve1>,<pve2>,... fw udp 4789
